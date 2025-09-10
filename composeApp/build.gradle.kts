@@ -33,17 +33,17 @@ kotlin {
 
     jvm()
 
-    js(IR) {
-        browser {
-            webpackTask {
-                sourceMaps = false
-            }
-            runTask {
-                sourceMaps = false
-            }
-        }
-        binaries.executable()
-    }
+//    js(IR) {
+//        browser {
+//            webpackTask {
+//                sourceMaps = false
+//            }
+//            runTask {
+//                sourceMaps = false
+//            }
+//        }
+//        binaries.executable()
+//    }
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
@@ -86,12 +86,12 @@ kotlin {
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
         }
-        jsMain.dependencies {
-            implementation(libs.ktor.client.js)
-
-            implementation(compose.html.core)
-            implementation(compose.runtime)
-        }
+//        jsMain.dependencies {
+//            implementation(libs.ktor.client.js)
+//
+//            implementation(compose.html.core)
+//            implementation(compose.runtime)
+//        }
         wasmJsMain.dependencies {
         }
 
