@@ -23,13 +23,4 @@ object JvmNsApi : NsApi {
             station = station,
             maxJourneys = maxJourneys
         )
-
-    override suspend fun getPlatforminformation(
-        station: String,
-        platform: String
-    ): PlatformInformationResponse =
-        client.getPlatforminformationWithClient(
-            station = station,
-            platform = platform
-        )
 }
