@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -19,7 +18,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,15 +30,11 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import org.workshop.data.history.SearchHistory
-import org.workshop.data.history.getSearchHistory
 import org.workshop.ui.OverviewViewState
 
 @Composable
 fun SearchArrivals(onSearchArrivals: (String) -> Unit) {
-    val history = remember { getSearchHistory() }
     var query by remember { mutableStateOf("") }
-    val (allHistory, setAllHistory) = remember { mutableStateOf(history.getAll()) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         OutlinedTextField(
@@ -54,8 +48,6 @@ fun SearchArrivals(onSearchArrivals: (String) -> Unit) {
         Button(
             onClick = {
                 if (query.isNotBlank()) {
-                    history.add(query)
-                    setAllHistory(history.getAll())
                     onSearchArrivals(query)
                     query = ""
                 }
@@ -63,15 +55,6 @@ fun SearchArrivals(onSearchArrivals: (String) -> Unit) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Search")
-        }
-
-        if (allHistory.isNotEmpty()) {
-            History(
-                allHistory = allHistory,
-                history = history,
-                setAllHistory = setAllHistory,
-                onSearchArrivals = onSearchArrivals
-            )
         }
     }
 }
@@ -87,38 +70,6 @@ fun ArrivalsView(state: OverviewViewState.Arrivals) {
         }
     }
 }
-
-@Composable
-private fun History(
-    allHistory: List<String>,
-    history: SearchHistory,
-    setAllHistory: (List<String>) -> Unit,
-    onSearchArrivals: (String) -> Unit
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Recent searches:", style = MaterialTheme.typography.titleSmall)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(allHistory.size) { index ->
-                val station = allHistory[index]
-                AssistChip(
-                    onClick = {
-                        history.add(station)
-                        setAllHistory(history.getAll())
-                        onSearchArrivals(station)
-                    },
-                    label = { Text(station.uppercase()) }
-                )
-            }
-        }
-        TextButton(onClick = {
-            history.clear()
-            setAllHistory(emptyList())
-        }) {
-            Text("Clear history")
-        }
-    }
-}
-
 
 @Composable
 private fun ArrivalCard(arrival: ArrivalUi) {
