@@ -82,6 +82,9 @@ kotlin {
             implementation(libs.kotlinx.coroutinesSwing)
             implementation(libs.ktor.client.okhttp)
         }
+        wasmJsMain.dependencies {
+            implementation(libs.ktor.client.js)
+        }
 
         compilerOptions {
             freeCompilerArgs = listOf("-Xexpect-actual-classes")
