@@ -55,7 +55,6 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
-            implementation(libs.ktor.client.okhttp)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -82,17 +81,6 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
             implementation(libs.ktor.client.okhttp)
-        }
-        iosMain.dependencies {
-            implementation(libs.ktor.client.darwin)
-        }
-//        jsMain.dependencies {
-//            implementation(libs.ktor.client.js)
-//
-//            implementation(compose.html.core)
-//            implementation(compose.runtime)
-//        }
-        wasmJsMain.dependencies {
         }
 
         compilerOptions {
